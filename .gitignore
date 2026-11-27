@@ -1,0 +1,32 @@
+# --- Web build artifacts ---
+node_modules/
+dist/
+.vite/
+
+# --- Android build outputs ---
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+.externalNativeBuild/
+.cxx/
+
+# --- Keystores: CI generates debug.keystore; never commit release keys ---
+*.jks
+release.keystore
+
+# --- IMPORTANT: the Gradle wrapper jar MUST stay in git ---
+# (some templates ignore *.jar — this negation keeps the wrapper tracked)
+!gradle/wrapper/gradle-wrapper.jar
+!debug.keystore
+
+# --- OS / IDE noise ---
+.DS_Store
+Thumbs.db
+.idea/
+*.iml

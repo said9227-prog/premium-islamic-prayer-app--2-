@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald-dark: #082c26;
+  --color-deep-green: #12483d;
+  --color-pine: #0b3b34;
+  --color-royal-gold: #d6b56d;
+  --color-gold-light: #efdb9f;
+  --color-gold-deep: #a8843c;
+  --color-ivory: #f7f2e8;
+  --color-soft-green: #b8c9be;
+  --color-cream: #f5f0e5;
+  --color-night: #041a17;
+  --font-head: "Cairo", sans-serif;
+  --font-body: "Tajawal", sans-serif;
+  --font-quran: "Amiri", serif;
+  --font-kufi: "Reem Kufi", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Tajawal", "Cairo", sans-serif;
+  background: #041a17;
+  -webkit-tap-highlight-color: transparent;
+}
+.font-head { font-family: "Cairo", sans-serif; }
+.font-body { font-family: "Tajawal", sans-serif; }
+.font-quran { font-family: "Amiri", serif; line-height: 2.4; }
+.font-kufi { font-family: "Reem Kufi", sans-serif; }
+
+/* ---------- luxury surfaces ---------- */
+.gold-text {
+  background: linear-gradient(135deg, #f6e7b2 0%, #d6b56d 35%, #a8843c 60%, #f1dc9d 85%, #d6b56d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gold-border { border: 1px solid rgba(214, 181, 109, 0.35); }
+.gold-border-soft { border: 1px solid rgba(214, 181, 109, 0.18); }
+.gold-btn {
+  background: linear-gradient(135deg, #efdb9f 0%, #d6b56d 45%, #b8944f 100%);
+  color: #082c26;
+  box-shadow: 0 8px 24px -6px rgba(214, 181, 109, 0.45), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.gold-btn:active { transform: scale(.98); }
+.emerald-card {
+  background: linear-gradient(160deg, rgba(18,72,61,.92) 0%, rgba(8,44,38,.96) 60%, rgba(4,26,23,.98) 100%);
+}
+.ivory-card {
+  background: linear-gradient(160deg, #fffdf6 0%, #f7f2e8 55%, #efe6d2 100%);
+}
+.arch-top { border-radius: 999px 999px 28px 28px; }
+.arch-card { border-radius: 140px 140px 28px 28px; }
+
+/* islamic 8-point star pattern */
+.pattern-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23D6B56D' stroke-opacity='0.10'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='3'/%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='72' cy='0' r='8'/%3E%3Ccircle cx='0' cy='72' r='8'/%3E%3Ccircle cx='72' cy='72' r='8'/%3E%3C/g%3E%3C/svg%3E");
+}
+.pattern-bg-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%2312483D' stroke-opacity='0.08'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* glow orbs */
+.orb-gold { background: radial-gradient(circle, rgba(214,181,109,.28) 0%, transparent 70%); }
+.orb-green { background: radial-gradient(circle, rgba(24,120,100,.35) 0%, transparent 70%); }
+
+/* thin gold divider with diamond */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(214,181,109,.7), transparent);
+}
+
+/* animations */
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes pulseGold { 0%,100% { box-shadow: 0 0 0 0 rgba(214,181,109,.45);} 50% { box-shadow: 0 0 0 10px rgba(214,181,109,0);} }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px);} to { opacity: 1; transform: translateY(0);} }
+.anim-fadeUp { animation: fadeUp .5s ease both; }
+.anim-float { animation: floatY 5s ease-in-out infinite; }
+.anim-pulse-gold { animation: pulseGold 2.4s ease-out infinite; }
+.shimmer {
+  background: linear-gradient(110deg, rgba(214,181,109,.15) 30%, rgba(214,181,109,.5) 50%, rgba(214,181,109,.15) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 2.2s linear infinite;
+}
+
+/* scrollbars */
+.nice-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+.nice-scroll::-webkit-scrollbar-thumb { background: rgba(214,181,109,.4); border-radius: 99px; }
+.nice-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* range inputs */
+input[type="range"] { accent-color: #d6b56d; }
+input[type="number"]::-webkit-inner-spin-button { opacity: .4; }
+
+/* bottom nav safe area */
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+/* quran page */
+.quran-page {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(214,181,109,.10), transparent 60%),
+    linear-gradient(180deg, rgba(255,253,246,.9), rgba(247,242,232,.95));
+}
+.dark .quran-page, .quran-page-dark {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(214,181,109,.12), transparent 60%),
+    linear-gradient(180deg, #0d3f36, #082c26);
+}
